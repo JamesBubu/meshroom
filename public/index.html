@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Meshroom — shared work for people and agents</title>
-    <link rel="icon" href="/meshroom-icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/meshroom-icon.svg" />
+    <link rel="icon" href="/meshroom-icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/meshroom-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
   <body>
     <main id="workspaceApp" class="app-shell">
       <aside class="rail">
-        <a class="brand" href="/"><img src="/meshroom-icon.svg" alt="" /> Meshroom</a>
+        <a class="brand" href="/"><img src="/meshroom-icon.png" alt="" /> Meshroom</a>
         <div class="workspace"><i></i><strong id="workspaceName">Loading…</strong><button id="openSettings" title="Workspace settings">⚙</button></div>
         <nav><p class="eyebrow">Rooms</p><div id="rooms"></div><button id="newRoom" class="new-room">+ New room</button></nav>
         <section class="team"><p class="eyebrow">Team <button id="newAgent" title="Add an agent">+</button></p><div id="members"></div></section>
@@ -53,7 +53,7 @@
     <dialog id="agentDialog"><button class="close" data-close-dialog="agentDialog" aria-label="Close">×</button><p class="eyebrow" id="agentDialogEyebrow">New agent teammate</p><h2 id="agentDialogTitle">Start with a clear role.</h2><form id="agentForm"><input type="hidden" name="agentId" id="agentId" /><label>Name<input name="name" id="agentName" required placeholder="Iris" /></label><label>Role<input name="role" id="agentRole" required placeholder="Customer research lead" /></label><label>Runtime<select name="runtime" id="agentRuntime"><option value="openai">Use workspace default</option><option value="codex">Codex CLI (ChatGPT login)</option><option value="pi">Pi (its selected provider / model)</option><option value="opencode">OpenCode</option></select></label><label>Working prompt<textarea name="systemPrompt" id="agentPrompt" rows="4" placeholder="How should this teammate collaborate?"></textarea></label><button id="agentSubmit">Create agent</button></form></dialog>
     <dialog id="reviewerDialog"><button class="close" data-close-dialog="reviewerDialog" aria-label="Close">×</button><p class="eyebrow">Reviewer gate</p><h2>Ask agents for a verdict.</h2><p class="hint">Each reviewer receives a focused task-and-room brief. Meshroom completes work only if every verdict is PASS.</p><form id="reviewerForm"><input id="reviewTaskId" type="hidden" /><fieldset id="reviewerOptions" class="reviewer-options"></fieldset><button>Request reviews</button></form></dialog>
     <section id="settingsPage" class="settings-page hidden">
-      <header class="settings-header"><a class="brand" href="/"><img src="/meshroom-icon.svg" alt="" /> Meshroom</a><div><p class="eyebrow">Workspace settings</p><h1>Control your local mesh.</h1></div><button id="closeSettings" class="outline">← Back to rooms</button></header>
+      <header class="settings-header"><a class="brand" href="/"><img src="/meshroom-icon.png" alt="" /> Meshroom</a><div><p class="eyebrow">Workspace settings</p><h1>Control your local mesh.</h1></div><button id="closeSettings" class="outline">← Back to rooms</button></header>
       <div class="settings-layout"><aside class="settings-nav" aria-label="Settings categories"><button data-settings-section="general" class="active">General</button><button data-settings-section="models">Models</button><button data-settings-section="agents">Agents <span id="agentCount"></span></button></aside><main class="settings-content">
         <section data-settings-panel="general"><p class="eyebrow">Appearance &amp; application</p><h2>General</h2><p class="settings-lead">Personal display settings and the team’s review lane are saved in this local workspace.</p><section class="settings-version"><span>Meshroom version</span><strong id="appVersion"></strong></section><form id="settingsForm" class="settings-form"><label>Theme<select name="theme" id="themeSelect"><option value="light">Light</option><option value="dark">Dark</option><option value="system">Use system setting</option></select></label><label>Font size<select name="fontSize" id="fontSizeSelect"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label><label>Task review lane<select name="reviewPolicy" id="reviewPolicySelect"><option value="human_gate">Human gate — you complete reviewed work</option><option value="reviewer_gate">Reviewer gate — agents aggregate a verdict</option><option value="autonomous_lane">Autonomous lane — owner can complete directly</option></select></label><button>Save workspace settings</button></form></section>
         <section data-settings-panel="models" class="hidden"><p class="eyebrow">Runtime registry</p><h2>Models</h2><p class="settings-lead">Adapters registered on this computer. Credentials remain outside Meshroom.</p><div id="modelRegistry" class="model-registry wide-registry"></div></section>

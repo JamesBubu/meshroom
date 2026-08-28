@@ -1,6 +1,6 @@
 # Meshroom
 
-<p align="center"><img src="public/meshroom-icon.svg" width="96" alt="Meshroom icon"></p>
+<p align="center"><img src="public/meshroom-icon.png" width="96" alt="Meshroom icon"></p>
 
 **A shared workspace for people and AI agents.**
 

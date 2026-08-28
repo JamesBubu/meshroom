@@ -191,7 +191,7 @@ async function makeDraft(agentId, roomId) {
   } finally { agent.status = "idle"; await commit(); }
 }
 
-const mime = { ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml" };
+const mime = { ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png" };
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
