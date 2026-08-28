@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title">
-  <title>Meshroom</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+  <title id="title">Meshroom</title>
+  <desc id="desc">A woven mushroom cap above a room-like doorway.</desc>
   <rect width="180" height="180" rx="40" fill="#17283B"/>
-  <path d="M53 106 76 74l28 22 23-30" fill="none" stroke="#FA806B" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
-  <circle cx="53" cy="106" r="10" fill="#F8F7F2"/>
-  <circle cx="76" cy="74" r="10" fill="#F8F7F2"/>
-  <circle cx="104" cy="96" r="10" fill="#F8F7F2"/>
-  <circle cx="127" cy="66" r="10" fill="#F8F7F2"/>
-  <path d="M55 126c11-12 25-18 35-18s24 6 35 18" fill="none" stroke="#7ED9B2" stroke-linecap="round" stroke-width="6"/>
+  <path d="M37 92c5-32 27-49 53-49s48 17 53 49c1 7-4 12-11 12H48c-7 0-12-5-11-12Z" fill="#FA806B"/>
+  <path d="M48 91 80 55l32 36M68 102 91 60l22 42M51 76h78M63 60h55" fill="none" stroke="#17283B" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" opacity=".82"/>
+  <circle cx="51" cy="76" r="4" fill="#F8F7F2"/><circle cx="80" cy="55" r="4" fill="#F8F7F2"/><circle cx="112" cy="76" r="4" fill="#F8F7F2"/><circle cx="68" cy="102" r="4" fill="#F8F7F2"/><circle cx="91" cy="60" r="4" fill="#F8F7F2"/><circle cx="113" cy="102" r="4" fill="#F8F7F2"/>
+  <path d="M70 104h40v33c0 5-4 9-9 9H79c-5 0-9-4-9-9v-33Z" fill="#F8F7F2"/>
+  <path d="M82 117h16v29H82z" fill="#7ED9B2"/><circle cx="94" cy="132" r="2.5" fill="#17283B"/>
 </svg>
