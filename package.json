@@ -1,0 +1,13 @@
+{
+  "name": "meshroom",
+  "version": "0.4.0",
+  "private": true,
+  "description": "An open-source, agent-native collaboration workspace for learning.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

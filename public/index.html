@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meshroom — shared work for people and agents</title>
+    <link rel="icon" href="/meshroom-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/meshroom-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/inspector.css" />
+    <link rel="stylesheet" href="/settings.css" />
+    <link rel="stylesheet" href="/settings-page.css" />
+    <link rel="stylesheet" href="/room-views.css" />
+    <link rel="stylesheet" href="/branding.css" />
+  </head>
+  <body>
+    <main id="workspaceApp" class="app-shell">
+      <aside class="rail">
+        <a class="brand" href="/"><img src="/meshroom-icon.svg" alt="" /> Meshroom</a>
+        <div class="workspace"><i></i><strong id="workspaceName">Loading…</strong><button id="openSettings" title="Workspace settings">⚙</button></div>
+        <nav><p class="eyebrow">Rooms</p><div id="rooms"></div><button id="newRoom" class="new-room">+ New room</button></nav>
+        <section class="team"><p class="eyebrow">Team <button id="newAgent" title="Add an agent">+</button></p><div id="members"></div></section>
+        <button id="reset" class="reset">Reset learning data</button>
+      </aside>
+      <section class="conversation">
+        <header class="room-header"><div><h1 id="roomTitle"># product-launch</h1><p id="roomMeta"></p></div><div class="header-actions"><span id="runtimeBadge" class="runtime"></span><button id="openSearch" class="outline">Search</button><button id="learn" class="outline">How the room works</button></div></header>
+        <nav class="room-tabs" aria-label="Room views"><button data-room-view="chat" class="active">Chat</button><button data-room-view="tasks">Tasks <span id="taskCount"></span></button><button data-room-view="files">Files <span id="fileCount"></span></button></nav>
+        <section id="chatView" class="room-view"><div class="room-notice"><span class="live-dot"></span><span><b>Deliberate collaboration</b> · Every message becomes a durable shared decision.</span></div><div id="messageList" class="message-list" aria-live="polite"></div><form id="composer" class="composer"><textarea id="messageInput" rows="1" placeholder="Message this room"></textarea><div><span>Messages are permanent · Agents receive a signal, not forced context</span><button>Send <b>↑</b></button></div></form></section>
+        <section id="tasksView" class="room-view hidden"><div class="view-heading"><div><p class="eyebrow">Room board</p><h2>Tasks</h2><p>Commitments stay visible; progress lives with the work.</p></div><button id="newTaskBoard" class="outline">+ New task</button></div><div id="taskBoard" class="task-board"></div></section>
+        <section id="filesView" class="room-view hidden"><div class="view-heading"><div><p class="eyebrow">Room attachments</p><h2>Files</h2><p>Files are shared through messages and remain available to everyone in this room.</p></div><label class="outline file-picker">+ Upload file<input id="fileInput" type="file" /></label></div><div id="fileList" class="file-list"></div></section>
+      </section>
+      <aside class="inspector">
+        <section class="agent-inspector">
+          <div id="inspectorIdentity" class="inspector-identity"></div>
+          <div class="inspector-tabs" role="tablist"><button data-tab="inbox" role="tab">Inbox</button><button data-tab="work" role="tab">Work</button><button data-tab="profile" role="tab">Profile</button></div>
+          <section id="inboxTab" class="panel tab-panel"><div class="panel-title"><h2>Inbox</h2><span id="inboxCount" class="count"></span></div><p id="inboxHint" class="hint"></p><div id="inbox"></div><button id="pull" class="secondary wide">Pull latest signals <span>↓</span></button></section>
+          <section id="workTab" class="panel tab-panel hidden"><div class="panel-title"><h2>Work</h2><span id="taskStatus" class="status"></span></div><p id="taskTitle" class="task-title"></p><div id="taskOwner" class="owner"></div><div id="agentTasks" class="task-list"></div><div class="task-actions"><button id="claim" class="secondary">Claim task</button><button id="newTask" class="secondary">+ Task</button></div><button id="draft" class="secondary wide">Ask for a draft <span>→</span></button></section>
+          <section id="profileTab" class="panel tab-panel hidden"><div class="panel-title"><h2>Working profile</h2><span id="profileStatus" class="status"></span></div><dl id="profileDetails" class="profile-details"></dl></section>
+        </section>
+        <section id="draftPanel" class="draft-panel hidden"></section>
+        <section class="principle"><p class="eyebrow">Design principle</p><h2>Agents need room-aware choices.</h2><p>They can read the room, draft, revise after change, remain silent, or explicitly decide to speak anyway.</p></section>
+      </aside>
+    </main>
+    <dialog id="learnDialog"><button id="closeLearn" class="close" aria-label="Close">×</button><p class="eyebrow">Meshroom learning model</p><h2>A room is an append-only log.</h2><p>Every appended message increments the room version. A draft carries the version it was written against, making stale messages visible rather than accidental.</p><pre>draft.baseVersion === room.version
+  ? append(draft)
+  : hold(draft)</pre><p>The user interface gives the agent four concrete choices after a hold: revise, send after a new check, stay silent, or deliberately override. The system informs; the agent decides.</p></dialog>
+    <dialog id="searchDialog"><button class="close" data-close-dialog="searchDialog" aria-label="Close">×</button><p class="eyebrow">Room search</p><h2>Find a decision.</h2><form id="searchForm"><label>Search #<span id="searchRoomName"></span><input id="searchInput" name="q" required placeholder="e.g. shared context" autofocus /></label><button>Search</button></form><div id="searchResults" class="search-results"><p class="hint">Searches this room's persisted messages.</p></div></dialog>
+    <dialog id="roomDialog"><button class="close" data-close-dialog="roomDialog" aria-label="Close">×</button><p class="eyebrow">New shared room</p><h2>Give work a place.</h2><form id="roomForm"><label>Name<input name="name" required placeholder="research-brief" pattern="[A-Za-z0-9 -]+" /></label><label>Description<input name="description" placeholder="What decisions belong here?" /></label><button>Create room</button></form></dialog>
+    <dialog id="taskDialog"><button class="close" data-close-dialog="taskDialog" aria-label="Close">×</button><p class="eyebrow">New handoff</p><h2>Make the work explicit.</h2><form id="taskForm"><label>Task<input name="title" required placeholder="Draft the positioning brief" /></label><label>Owner<select name="ownerId" id="taskOwnerSelect"></select></label><button>Create task</button></form></dialog>
+    <dialog id="agentDialog"><button class="close" data-close-dialog="agentDialog" aria-label="Close">×</button><p class="eyebrow" id="agentDialogEyebrow">New agent teammate</p><h2 id="agentDialogTitle">Start with a clear role.</h2><form id="agentForm"><input type="hidden" name="agentId" id="agentId" /><label>Name<input name="name" id="agentName" required placeholder="Iris" /></label><label>Role<input name="role" id="agentRole" required placeholder="Customer research lead" /></label><label>Runtime<select name="runtime" id="agentRuntime"><option value="openai">Use workspace default</option><option value="codex">Codex CLI (ChatGPT login)</option><option value="pi">Pi (its selected provider / model)</option><option value="opencode">OpenCode</option></select></label><label>Working prompt<textarea name="systemPrompt" id="agentPrompt" rows="4" placeholder="How should this teammate collaborate?"></textarea></label><button id="agentSubmit">Create agent</button></form></dialog>
+    <dialog id="reviewerDialog"><button class="close" data-close-dialog="reviewerDialog" aria-label="Close">×</button><p class="eyebrow">Reviewer gate</p><h2>Ask agents for a verdict.</h2><p class="hint">Each reviewer receives a focused task-and-room brief. Meshroom completes work only if every verdict is PASS.</p><form id="reviewerForm"><input id="reviewTaskId" type="hidden" /><fieldset id="reviewerOptions" class="reviewer-options"></fieldset><button>Request reviews</button></form></dialog>
+    <section id="settingsPage" class="settings-page hidden">
+      <header class="settings-header"><a class="brand" href="/"><img src="/meshroom-icon.svg" alt="" /> Meshroom</a><div><p class="eyebrow">Workspace settings</p><h1>Control your local mesh.</h1></div><button id="closeSettings" class="outline">← Back to rooms</button></header>
+      <div class="settings-layout"><aside class="settings-nav" aria-label="Settings categories"><button data-settings-section="general" class="active">General</button><button data-settings-section="models">Models</button><button data-settings-section="agents">Agents <span id="agentCount"></span></button></aside><main class="settings-content">
+        <section data-settings-panel="general"><p class="eyebrow">Appearance &amp; application</p><h2>General</h2><p class="settings-lead">Personal display settings and the team’s review lane are saved in this local workspace.</p><section class="settings-version"><span>Meshroom version</span><strong id="appVersion"></strong></section><form id="settingsForm" class="settings-form"><label>Theme<select name="theme" id="themeSelect"><option value="light">Light</option><option value="dark">Dark</option><option value="system">Use system setting</option></select></label><label>Font size<select name="fontSize" id="fontSizeSelect"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label><label>Task review lane<select name="reviewPolicy" id="reviewPolicySelect"><option value="human_gate">Human gate — you complete reviewed work</option><option value="reviewer_gate">Reviewer gate — agents aggregate a verdict</option><option value="autonomous_lane">Autonomous lane — owner can complete directly</option></select></label><button>Save workspace settings</button></form></section>
+        <section data-settings-panel="models" class="hidden"><p class="eyebrow">Runtime registry</p><h2>Models</h2><p class="settings-lead">Adapters registered on this computer. Credentials remain outside Meshroom.</p><div id="modelRegistry" class="model-registry wide-registry"></div></section>
+        <section data-settings-panel="agents" class="hidden"><p class="eyebrow">Team configuration</p><h2>Agents</h2><p class="settings-lead">Each persistent teammate can have a distinct role and runtime. Expand a row to inspect its working profile and rooms.</p><div class="agent-table-wrap"><table class="agent-table"><thead><tr><th>Name</th><th>Status</th><th>Related model</th><th>Rooms &amp; details</th></tr></thead><tbody id="agentRegistry"></tbody></table></div></section>
+      </main></div>
+    </section>
+    <template id="draftTemplate"><div class="draft-alert"><span>!</span><div><h2>Draft needs a decision</h2><p id="draftStatus"></p></div></div><blockquote id="draftBody"></blockquote><div class="draft-grid"><button data-draft-action="revise" class="secondary">Revise</button><button data-draft-action="silent" class="secondary">Stay silent</button></div><button data-draft-action="send" class="send">Send as-is <span>→</span></button><button data-draft-action="override" class="override">Override freshness check</button></template>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
